@@ -1,4 +1,4 @@
-# Promo Abuse: who should lose the discount?
+# The $5 Question: design and full results
 
 **Status:** all five steps are built. The rules were locked in `rules.lock.json` before the final test, and section 9 has the results. All data is simulated, and every dollar value is an assumption.
 

@@ -1,4 +1,4 @@
-# Promo abuse: who should lose the discount?
+# The $5 Question: who should lose the discount?
 
 A ride-hailing company gives new customers $5 off and pays $5 per referral. Some people open many accounts to claim again and again. This project decides which claims to **allow, withhold or review**, and measures whether refusing them is worth the money.
 

@@ -1,5 +1,7 @@
 # Recommendation: replace "one claim per phone" with a risk score
 
+**Project:** The $5 Question
+
 **Decision needed:** approve a trial of the risk score for new-user and referral promos.
 
 *This is a portfolio project. The data is simulated and the costs are assumptions, so the dollar amounts show the method rather than real savings.*
