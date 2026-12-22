@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo abuse: final test results</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --muted: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10); --neutral: #a3a3a3;
+  --ours: #257de0; --simple: #f47230; --actual: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --neutral: #7a7a7a;
+    --ours: #338ced; --simple: #e76624; --actual: #00a888;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; max-width: 26em; text-wrap: balance; }
+h2 { font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 16px 0 4px; }
+p { margin: 0; }
+.sub { color: var(--muted); max-width: 70ch; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; min-width: 0; }
+.top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; margin: 24px 0 12px; }
+.value { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 4px 0; }
+.hero .value { font-size: 52px; line-height: 1.1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wide { grid-column: 1 / -1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 4px; color: var(--muted); font-size: 13px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.legend i.dot { border-radius: 50%; }
+.row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; padding: 6px 0; }
+.name { font-size: 13px; }
+.track { position: relative; padding-right: 56px; border-left: 1px solid var(--axis); }
+.bar { display: flex; align-items: center; height: 14px; }
+.bar + .bar { margin-top: 2px; }
+.bar b { flex: none; display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.bar span { margin-left: 6px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.line { position: relative; min-height: 24px; align-self: stretch; margin: 0 24px; }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--grid); }
+.dot-mark { position: absolute; top: calc(50% - 12px); width: 24px; height: 24px; margin-left: -12px; display: grid; place-items: center; }
+.dot-mark::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface); }
+.ref { position: absolute; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--muted); }
+.ref.zero { border-left: 1px solid var(--axis); }
+.scale { position: relative; height: 34px; margin: 0 24px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+[data-tip]:hover, [data-tip]:focus { filter: brightness(1.12); outline: none; }
+[data-tip]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+#tip { position: fixed; z-index: 5; pointer-events: none; display: none; background: var(--ink); color: var(--surface); padding: 6px 10px; border-radius: 6px; font-size: 13px; max-width: 260px; }
+#tip strong { display: block; font-size: 15px; }
+details { margin-top: 14px; font-size: 13px; }
+summary { cursor: pointer; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; margin-top: 8px; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+.note { margin-top: 10px; color: var(--muted); font-size: 13px; max-width: 75ch; }
+footer { margin-top: 20px; color: var(--muted); font-size: 13px; max-width: 80ch; }
+@media (max-width: 800px) {
+  .top { grid-template-columns: 1fr 1fr; } .hero { grid-column: 1 / -1; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="intro"></p>
+  <section class="top" id="tiles" aria-label="Key results"></section>
+  <section class="grid">
+    <div class="card wide" id="saving"></div>
+    <div class="card" id="abuse"></div>
+    <div class="card" id="genuine"></div>
+    <div class="card" id="whatif"></div>
+    <div class="card" id="drift"></div>
+  </section>
+  <footer>All data is simulated and every cost is an assumption, so these results show the method, not real savings.
+    Base case: $5 per promo, $6 lost for each genuine customer refused, $1 per review, reviewers right 90% of the time, 100 reviews a week.
+    The rules were locked before the test weeks were scored.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const usd = v => (v < 0 ? '-$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US');
+const pct = v => (v > 0 && v < 0.005 ? '<1' : Math.round(v * 100)) + '%';
+const OURS = '3. Our score', SIMPLE = '2. One claim per phone', SOLO = '4. Our score, no reviewers';
+const COLOR = { ours: 'var(--ours)', simple: 'var(--simple)', neutral: 'var(--neutral)', actual: 'var(--actual)' };
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'style' ? e.style.cssText = v : e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+}
+const tipAttrs = (value, label) => ({ 'data-tip': value, 'data-label': label, tabindex: 0, role: 'img', 'aria-label': `${label}: ${value}` });
+
+function legend(series, dot) {
+  return el('div', { class: 'legend' }, ...series.map(s =>
+    el('span', {}, el('i', { class: dot ? 'dot' : '', style: `background:${COLOR[s.color]}` }), s.name)));
+}
+function table(head, rows) {
+  return el('details', {}, el('summary', {}, 'Show as table'), el('div', { class: 'scroll' }, el('table', {},
+    el('thead', {}, el('tr', {}, ...head.map(h => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, String(c)))))))));
+}
+function card(id, title, sub, ...content) {
+  document.getElementById(id).append(el('h2', {}, title), el('p', { class: 'sub' }, sub), ...content);
+}
+function bars(rows, series, max, fmt) {
+  return el('div', {}, ...rows.map(r => el('div', { class: 'row' }, el('div', { class: 'name' }, r.name),
+    el('div', { class: 'track' }, ...series.map((s, i) => el('div', { class: 'bar', ...tipAttrs(fmt(r.values[i]), `${r.name}, ${s.name}`) },
+      el('b', { style: `width:${100 * r.values[i] / max}%;background:${COLOR[r.color || s.color]}` }), el('span', {}, fmt(r.values[i]))))))));
+}
+function dots(rows, series, min, max, ticks, fmt, refs = []) {
+  const at = v => `left:${100 * (v - min) / (max - min)}%`;
+  const line = r => el('div', { class: 'line' }, ...refs.map(x => el('div', { class: 'ref ' + (x.zero ? 'zero' : ''), style: at(x.value) })),
+    ...series.map((s, i) => el('div', { class: 'dot-mark', style: `${at(r.values[i])};--c:${COLOR[s.color]}`, ...tipAttrs(fmt(r.values[i]), `${r.name}, ${s.name}`) })));
+  const named = refs.filter(x => x.name);
+  const scale = (items, f) => el('div', { class: 'row', style: 'padding:0' }, el('div'), el('div', { class: 'scale' }, ...items.map(f)));
+  return el('div', {},
+    named.length ? scale(named, x => el('span', { style: at(x.value) + ';top:8px' }, x.name)) : '',
+    ...rows.map(r => el('div', { class: 'row' }, el('div', { class: 'name' }, r.name), line(r))),
+    scale(ticks, t => el('span', { style: at(t) + ';top:4px' }, fmt(t))));
+}
+
+const P = Object.fromEntries(D.policies.map(p => [p.policy, p]));
+const ours = P[OURS], simple = P[SIMPLE], solo = P[SOLO];
+const fewer = 1 - ours.genuine_refused_per_1000 / simple.genuine_refused_per_1000;
+document.getElementById('title').textContent =
+  `Stopping as much promo abuse while refusing ${Math.round(fewer * 100)}% fewer genuine customers`;
+document.getElementById('intro').textContent =
+  `A ride app gives new customers $5 off and pays $5 per referral. Some people open many accounts to claim again and again. ` +
+  `This compares a risk score with a simple "one claim per phone" rule on ${ours.claims.toLocaleString('en-US')} simulated claims from weeks 9 to 12.`;
+
+const tile = (label, value, note, hero) => el('div', { class: 'card' + (hero ? ' hero' : '') },
+  el('div', {}, label), el('div', { class: 'value' }, value), el('p', { class: 'sub' }, note));
+const ring = D.kinds.find(k => k.kind === 'D_careful_ring');
+document.getElementById('tiles').append(
+  tile('Net saving in four weeks', usd(ours.net_saving_usd), `${usd(simple.net_saving_usd)} with the simple rule`, true),
+  tile('Abuse stopped', pct(ours.share_of_abuse_stopped), `${pct(simple.share_of_abuse_stopped)} with the simple rule`),
+  tile('Genuine customers refused', `${Math.round(ours.genuine_refused_per_1000)} per 1,000`, `${Math.round(simple.genuine_refused_per_1000)} per 1,000 with the simple rule`),
+  tile('Careful fraud ring', `${Math.round(ring.ours * ring.claims)} of ${ring.claims}`, 'claims stopped: a complete miss'));
+
+const range = D.ranges.find(r => r.comparison === 'Our score vs one claim per phone');
+card('saving', 'The score does most of the work, and reviewers add a little', 'Net saving compared with allowing every claim, weeks 9 to 12',
+  el('div', { style: 'margin-top:12px' }, bars([
+    { name: 'Our score', values: [ours.net_saving_usd], color: 'ours' },
+    { name: 'Our score, no reviewers', values: [solo.net_saving_usd], color: 'neutral' },
+    { name: 'One claim per phone', values: [simple.net_saving_usd], color: 'simple' }],
+    [{ name: 'net saving' }], ours.net_saving_usd, usd)),
+  el('p', { class: 'note' }, `Our score saves ${usd(range.extra)} more than the simple rule. Resampling the test claims gives a 95% range of ${usd(range.low)} to ${usd(range.high)}.`),
+  table(['Policy', 'Abuse stopped', 'Cost of genuine refused', 'Review cost', 'Net saving'],
+    D.policies.map(p => [p.policy.slice(3), usd(p.abuse_stopped_usd), usd(p.genuine_refused_usd), usd(p.review_usd), usd(p.net_saving_usd)])));
+
+const both = [{ name: 'One claim per phone', color: 'simple' }, { name: 'Our score', color: 'ours' }];
+const NAMES = { A_solo: 'One person, a few accounts', B_farm: 'Device farm', C_self_referral: 'Referring yourself', D_careful_ring: 'Careful ring, new phone each time',
+  family: 'Families sharing a phone or card', second_hand: 'Second-hand phones', ordinary: 'Ordinary customers', popular_referrer: 'Popular referrers and friends', tourist: 'One-ride tourists' };
+function kindChart(id, abusive, title, sub) {
+  const rows = D.kinds.filter(k => k.is_abusive === abusive).map(k => ({ name: NAMES[k.kind], values: [k.simple, k.ours], claims: k.claims }))
+    .sort((a, b) => Math.max(...b.values) - Math.max(...a.values));
+  card(id, title, sub, legend(both), bars(rows, both, 1, pct),
+    table(['Group', 'Claims', 'One claim per phone', 'Our score'], rows.map(r => [r.name, r.claims.toLocaleString('en-US'), ...r.values.map(pct)])));
+}
+kindChart('abuse', true, 'Neither policy sees the careful ring', 'Share of abusive claims stopped. Higher is better.');
+kindChart('genuine', false, 'Families and second-hand phone owners benefit most', 'Share of genuine claims refused. Lower is better.');
+
+const WHAT = { base: 'Base case', customer_value_usd_low: 'Customer worth $15', customer_value_usd_high: 'Customer worth $60',
+  review_cost_usd_low: 'Review costs $0.50', review_cost_usd_high: 'Review costs $2', reviewer_accuracy_low: 'Reviewers right 80%',
+  reviewer_accuracy_high: 'Reviewers right 95%', reviews_per_week_low: '50 reviews a week', reviews_per_week_high: '200 reviews a week' };
+const what = Object.keys(WHAT).map(s => { const r = D.scenarios.find(x => x.scenario === s); return { name: WHAT[s], values: [r.simple, r.ours] }; });
+card('whatif', 'Our score wins under every cost assumption tested', 'Net saving when one assumption changes from the base case', legend(both, true),
+  dots(what, both, -4000, 4000, [-4000, -2000, 0, 2000, 4000], usd, [{ value: 0, zero: true }]),
+  table(['What changes', 'One claim per phone', 'Our score'], what.map(r => [r.name, ...r.values.map(usd)])));
+
+const probs = [{ name: 'Expected from weeks 1-8', color: 'neutral' }, { name: 'Actual in weeks 9-12', color: 'actual' }];
+const bands = D.bands.map(b => ({ name: `Score ${b.score_range}`, values: [b.expected, b.actual], claims: b.claims }));
+card('drift', 'Middle scores turned out less risky than expected', 'Chance that a claim is abusive, by risk score. Dashed lines show where each action starts.', legend(probs, true),
+  dots(bands, probs, 0, 1, [0, .25, .5, .75, 1], pct, [{ value: D.cuts[0], name: `Review: ${pct(D.cuts[0])}` }, { value: D.cuts[1], name: `Withhold: ${pct(D.cuts[1])}` }]),
+  el('p', { class: 'note' }, 'Scores 0-1 were riskier than expected because the careful ring hid there. Scores 3-4 fell below the review cut-off, so those reviews cost more than they saved. A live system should keep auditing random claims and refresh these numbers.'),
+  table(['Score', 'Claims', 'Expected', 'Actual'], bands.map(b => [b.name, b.claims.toLocaleString('en-US'), ...b.values.map(pct)])));
+
+const tip = document.getElementById('tip');
+function showTip(target, x, y) {
+  tip.replaceChildren(el('strong', {}, target.dataset.tip), target.dataset.label);
+  tip.style.display = 'block';
+  tip.style.left = Math.max(8, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+document.addEventListener('pointermove', e => { const t = e.target.closest('[data-tip]'); t ? showTip(t, e.clientX, e.clientY) : hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip(t, r.left, r.top); } else hideTip(); });
+document.addEventListener('focusout', hideTip);
+</script>
+</body>
+</html>

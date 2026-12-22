@@ -1,0 +1,37 @@
+policy,is_abusive,kind,claims,share_refused
+1. Allow everything,false,family,1918,0.0
+1. Allow everything,false,ordinary,7651,0.0
+1. Allow everything,false,popular_referrer,476,0.0
+1. Allow everything,false,second_hand,294,0.0
+1. Allow everything,false,tourist,822,0.0
+1. Allow everything,true,A_solo,244,0.0
+1. Allow everything,true,B_farm,786,0.0
+1. Allow everything,true,C_self_referral,246,0.0
+1. Allow everything,true,D_careful_ring,475,0.0
+2. One claim per phone,false,family,1918,0.22210636079249219
+2. One claim per phone,false,ordinary,7651,0.002483335511697817
+2. One claim per phone,false,popular_referrer,476,0.0
+2. One claim per phone,false,second_hand,294,0.608843537414966
+2. One claim per phone,false,tourist,822,0.0
+2. One claim per phone,true,A_solo,244,0.6475409836065574
+2. One claim per phone,true,B_farm,786,0.688295165394402
+2. One claim per phone,true,C_self_referral,246,0.8089430894308943
+2. One claim per phone,true,D_careful_ring,475,0.0
+3. Our score,false,family,1918,0.06355578727841509
+3. Our score,false,ordinary,7651,5.228074761469088e-05
+3. Our score,false,popular_referrer,476,0.0
+3. Our score,false,second_hand,294,0.005782312925170067
+3. Our score,false,tourist,822,0.0
+3. Our score,true,A_solo,244,0.4520491803278687
+3. Our score,true,B_farm,786,0.8
+3. Our score,true,C_self_referral,246,0.6540650406504064
+3. Our score,true,D_careful_ring,475,0.0
+"4. Our score, no reviewers",false,family,1918,0.11991657977059438
+"4. Our score, no reviewers",false,ordinary,7651,0.0003921056071101817
+"4. Our score, no reviewers",false,popular_referrer,476,0.0
+"4. Our score, no reviewers",false,second_hand,294,0.0
+"4. Our score, no reviewers",false,tourist,822,0.0
+"4. Our score, no reviewers",true,A_solo,244,0.4016393442622951
+"4. Our score, no reviewers",true,B_farm,786,0.8027989821882952
+"4. Our score, no reviewers",true,C_self_referral,246,0.6341463414634146
+"4. Our score, no reviewers",true,D_careful_ring,475,0.0
