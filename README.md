@@ -6,10 +6,10 @@ A ride-hailing company gives new customers $5 off and pays $5 per referral. Some
 
 **All data is simulated and all costs are assumptions.** The project shows the method, not real savings.
 
-![Dashboard showing the final test results](dashboard/preview.png)
+[![Dashboard showing the final test results](dashboard/preview.png)](https://belalraza.github.io/The-Five-Dollar-Question-/dashboard/)
 
 - **[Recommendation memo](MEMO.md):** the one-page version for a manager
-- **Dashboard:** open `dashboard/index.html` in a browser
+- **[Live dashboard](https://belalraza.github.io/The-Five-Dollar-Question-/dashboard/):** charts with hover details and tables
 - **[Design and full results](DESIGN.md):** assumptions, data model, limits
 
 ## How it works
